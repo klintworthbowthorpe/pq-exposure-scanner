@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ethereum Post-Quantum (PQ) Exposure Scanner</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div><strong>PQ Exposure Scanner</strong> · Built on public <code>ethereum/pq-chain-analysis</code> findings</div>
+      <div>Data snapshot: 2026-12-22 · Client-side only</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Post-Quantum &amp; EIP-8151 Readiness</div>
+      <h1>The pre-quantum contracts Ethereum protocols still rely on.</h1>
+      <p>
+        Explore verified mainnet findings spanning <code>ecrecover</code>, BN254/KZG SNARK verifiers, BLS committees,
+        and EIP-8151 migration risks — or paste any Solidity snippet below for an instant local pre-screen and
+        migration quote anchor.
+      </p>
+    </section>
+
+    <section class="stats" id="censusStats"></section>
+
+    <section class="panel">
+      <h2>Verified Mainnet Sample (10 Contracts · click any row for evidence &amp; upgrade path)</h2>
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Search project, contract name, address (0x...), or PQ pattern..." />
+        <select id="severityFilter">
+          <option value="ALL">All severities</option>
+          <option value="HIGH">HIGH</option>
+          <option value="MEDIUM">MEDIUM</option>
+          <option value="LOW">LOW</option>
+          <option value="INFORMATIONAL">INFORMATIONAL</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="ALL">All categories</option>
+          <option value="quantum-exposure">quantum-exposure</option>
+          <option value="classical-exposure">classical-exposure</option>
+          <option value="migration-notice">migration-notice</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Contract / Project</th>
+              <th>Address</th>
+              <th>Pattern</th>
+              <th>Severity</th>
+              <th>Upgradeable</th>
+              <th>Value Held</th>
+              <th>Est. Tier</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+      <div id="findingDetail" class="detail-box">
+        Click any contract row above to inspect its verified source snippet, upgradeability status, and recommended migration path.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Local Solidity / Bytecode Keyword Pre-Screener (100% In-Browser)</h2>
+      <p style="margin:0 0 8px;font-size:0.86rem;color:var(--muted);">
+        Paste Solidity source or trace keywords (nothing leaves your browser). Detects <code>ecrecover</code>,
+        <code>ECDSA.recover</code>, <code>permit</code>, BN254 (<code>0x06–0x08</code>), KZG (<code>0x0a</code>),
+        BLS12-381 (<code>0x0b–0x11</code>), P-256 (<code>0x100</code>), <code>modexp</code> (<code>0x05</code>),
+        and whether an <code>ERC-1271</code> / <code>code.length</code> guard appears present.
+      </p>
+      <textarea id="snippetInput" placeholder="function fillOrder(...) external {&#10;    address signer = ECDSA.recover(orderHash, sig);&#10;    require(signer == maker, 'bad sig');&#10;}"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="scanBtn">Run Local PQ Pre-Screen</button>
+        <button type="button" class="btn btn-secondary" id="loadSampleBtn">Load Sample Vulnerable Snippet</button>
+        <button type="button" class="btn btn-secondary" id="copyBriefBtn">Copy Markdown Brief</button>
+      </div>
+      <div id="scanResult" class="scan-out" style="display:none;"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Migration Assessment Anchors (USDC Multisig Settlement)</h2>
+      <div class="pricing" id="pricingGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>Source: <a href="https://github.com/ethereum/pq-chain-analysis" target="_blank" rel="noopener noreferrer">ethereum/pq-chain-analysis</a> (public research data, educational triage only)</div>
+      <div>
+        Book an assessment:
+        <a href="https://klintworthbowthorpe.xyz" target="_blank" rel="noopener noreferrer">klintworthbowthorpe.xyz</a>
+        ·
+        <a href="mailto:hello@klintworthbowthorpe.cv">hello@klintworthbowthorpe.cv</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

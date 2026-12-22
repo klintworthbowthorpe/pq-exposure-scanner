@@ -1,0 +1,11 @@
+{
+  "name": "pq-exposure-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency static Ethereum post-quantum (PQ) contract exposure scanner & migration assessment toolkit grounded in ethereum/pq-chain-analysis public findings.",
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "license": "MIT"
+}
